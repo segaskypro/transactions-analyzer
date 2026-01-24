@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 
 import pytest
 import pandas as pd
-from datetime import datetime
+import json
 
 try:
     from src import reports
@@ -27,7 +27,8 @@ def sample_dataframe():
 
 def test_spending_by_weekday_structure(sample_dataframe):
     """Тест структуры отчета."""
-    result = reports.spending_by_weekday(sample_dataframe)
+    result_json = reports.spending_by_weekday(sample_dataframe)
+    result = json.loads(result_json)  # Парсим JSON строку
 
     assert isinstance(result, dict)
     assert "status" in result
@@ -39,10 +40,10 @@ def test_spending_by_weekday_structure(sample_dataframe):
 
 def test_spending_by_weekday_content(sample_dataframe):
     """Тест содержания отчета."""
-    result = reports.spending_by_weekday(sample_dataframe)
+    result_json = reports.spending_by_weekday(sample_dataframe)
+    result = json.loads(result_json)  # Парсим JSON строку
 
     # Проверяем что есть данные по дням недели
     assert len(result["average_spending_by_weekday"]) == 7
     assert "Понедельник" in result["average_spending_by_weekday"]
     assert "Вторник" in result["average_spending_by_weekday"]
-    # ... и так далее для всех дней

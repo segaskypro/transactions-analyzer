@@ -1,11 +1,12 @@
 ﻿"""
 Сервисы анализа транзакций.
 """
+import json
 import logging
 from typing import Any, Dict, List
 
 
-def simple_search(query: str, transactions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def simple_search(query: str, transactions: List[Dict[str, Any]]) -> str:
     """
     Простой поиск по транзакциям.
 
@@ -14,7 +15,7 @@ def simple_search(query: str, transactions: List[Dict[str, Any]]) -> List[Dict[s
         transactions: Список транзакций
 
     Returns:
-        Список найденных транзакций
+        JSON строка с найденными транзакциями
     """
     logger = logging.getLogger(__name__)
     logger.info(f"Выполнение поиска по запросу: '{query}'")
@@ -29,4 +30,6 @@ def simple_search(query: str, transactions: List[Dict[str, Any]]) -> List[Dict[s
             results.append(transaction)
 
     logger.info(f"Найдено {len(results)} транзакций")
-    return results
+
+    # Возвращаем JSON строку
+    return json.dumps(results, ensure_ascii=False, indent=2)

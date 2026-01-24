@@ -4,6 +4,7 @@ import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import pytest
+import json
 try:
     from src import services
 except ImportError:
@@ -22,6 +23,7 @@ def sample_transactions():
 
 def test_simple_search_found(sample_transactions):
     """Тест успешного поиска."""
-    result = services.simple_search("кафе", sample_transactions)
+    result_json = services.simple_search("кафе", sample_transactions)
+    result = json.loads(result_json)  # Парсим JSON строку
     assert len(result) == 1
     assert result[0]["Описание"] == "Кафе Москва"
