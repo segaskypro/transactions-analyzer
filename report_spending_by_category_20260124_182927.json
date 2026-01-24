@@ -1,0 +1,1 @@
+"{\n  \"status\": \"success\",\n  \"report_name\": \"Траты по категории\",\n  \"category\": \"Несуществующая категория\",\n  \"period\": {\n    \"start_date\": \"2025-10-26\",\n    \"end_date\": \"2026-01-24\"\n  },\n  \"statistics\": {\n    \"total_spent\": 0.0,\n    \"average_spent\": 0.0,\n    \"transactions_count\": 0,\n    \"transactions\": []\n  }\n}"

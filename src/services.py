@@ -1,24 +1,35 @@
 ﻿"""
-РЎРµСЂРІРёСЃС‹ Р°РЅР°Р»РёР·Р° С‚СЂР°РЅР·Р°РєС†РёР№.
+Сервисы анализа транзакций.
 """
+import json
+import logging
+from typing import Any, Dict, List
 
 
-def simple_search(query: str, transactions: list) -> list:
+def simple_search(query: str, transactions: List[Dict[str, Any]]) -> str:
     """
-    РџСЂРѕСЃС‚РѕР№ РїРѕРёСЃРє РїРѕ С‚СЂР°РЅР·Р°РєС†РёСЏРј.
+    Простой поиск по транзакциям.
 
     Args:
-        query: РЎС‚СЂРѕРєР° РґР»СЏ РїРѕРёСЃРєР°
-        transactions: РЎРїРёСЃРѕРє С‚СЂР°РЅР·Р°РєС†РёР№
+        query: Строка для поиска
+        transactions: Список транзакций
 
     Returns:
-        РЎРїРёСЃРѕРє РЅР°Р№РґРµРЅРЅС‹С… С‚СЂР°РЅР·Р°РєС†РёР№
+        JSON строка с найденными транзакциями
     """
+    logger = logging.getLogger(__name__)
+    logger.info(f"Выполнение поиска по запросу: '{query}'")
+
     results = []
     for transaction in transactions:
-        # Замени строки 19-22 на:
+        # Ищем в описании
         if "Описание" in transaction and query.lower() in str(transaction["Описание"]).lower():
             results.append(transaction)
+        # Ищем в категории
         elif "Категория" in transaction and query.lower() in str(transaction["Категория"]).lower():
             results.append(transaction)
-    return results
+
+    logger.info(f"Найдено {len(results)} транзакций")
+
+    # Возвращаем JSON строку
+    return json.dumps(results, ensure_ascii=False, indent=2)
